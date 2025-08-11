@@ -1,0 +1,136 @@
+﻿@model List<MosqueWebApp.Models.EmailHistoryViewModel>
+
+@{
+    ViewData["Title"] = "Email History";
+}
+
+<style>
+    /* Custom styles for a cleaner, minimalist look */
+    .card-header-custom {
+        background-color: #4CAF50; /* A nice green */
+        color: white;
+        padding: 1.5rem;
+        border-bottom: none;
+        border-radius: 0.5rem 0.5rem 0 0;
+    }
+
+    .card-body-custom {
+        padding: 2rem;
+    }
+
+    .table-header-custom {
+        background-color: #f8f9fa; /* Light gray for table header */
+        color: #343a40; /* Dark text */
+    }
+
+    .table-striped-custom tbody tr:nth-of-type(odd) {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .badge-status-sent {
+        background-color: #28a745; /* Green for sent */
+        color: white;
+    }
+
+    .summary-card {
+        border: none;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        border-radius: 0.5rem;
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card .card-body {
+            padding: 1.5rem;
+        }
+
+        .summary-card h5 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header-custom d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">@ViewData["Title"]</h3>
+            <div class="badge bg-light text-dark fs-6 py-2 px-3 rounded-pill">
+                Total: @(Model?.Count ?? 0) emails
+            </div>
+        </div>
+        <div class="card-body-custom">
+            <div class="row mb-4 text-center">
+                <div class="col-md-4 mb-3">
+                    <div class="card summary-card bg-primary text-white">
+                        <div class="card-body">
+                            <h5>@(Model?.Count ?? 0)</h5>
+                            <p class="mb-0">Total Emails</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card summary-card bg-success text-white">
+                        <div class="card-body">
+                            <h5>@(Model?.Count(e => e.Status == "Sent") ?? 0)</h5>
+                            <p class="mb-0">Sent Successfully</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card summary-card bg-info text-white">
+                        <div class="card-body">
+                            <h5>@(Model?.Where(e => e.SentDate.Date == DateTime.Today).Count() ?? 0)</h5>
+                            <p class="mb-0">Today</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped-custom table-hover rounded-3 overflow-hidden">
+                        <thead class="table-header-custom">
+                            <tr>
+                                <th class="py-3">ID</th>
+                                <th class="py-3">Recipient</th>
+                                <th class="py-3">Subject</th>
+                                <th class="py-3">Status</th>
+                                <th class="py-3">Sent Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var email in Model)
+                            {
+                                <tr>
+                                    <td>@email.Id</td>
+                                    <td>@email.RecipientEmail</td>
+                                    <td>@email.Subject</td>
+                                    <td><span class="badge badge-status-sent">@email.Status</span></td>
+                                    <td>@email.SentDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-envelope fa-4x text-muted mb-3"></i>
+                    <h5 class="text-muted">No emails sent yet</h5>
+                    <p class="text-muted">Emails will appear here when your application sends notifications automatically.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "2FA Enabled Successfully";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+
+                    @if (!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-success">
+                            <h5>@ViewBag.Message</h5>
+                            <p>@ViewBag.Details</p>
+                        </div>
+                    }
+
+                    <div class="alert alert-warning">
+                        <h6>Important Security Notes:</h6>
+                        <ul class="text-start">
+                            <li>Keep your authenticator app secure and backed up</li>
+                            <li>Don't share your authentication codes with anyone</li>
+                            <li>Store recovery codes in a safe place</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-block">
+                        <a asp-action="Index" class="btn btn-primary">Back to 2FA Settings</a>
+                        <a asp-action="Verify" class="btn btn-outline-success">Test 2FA Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+     
+     

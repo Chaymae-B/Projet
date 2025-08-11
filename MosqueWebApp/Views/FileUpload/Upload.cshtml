@@ -1,0 +1,85 @@
+﻿@model MosqueWebApp.Models.FileUploadViewModel
+
+@{
+    ViewData["Title"] = "File Upload";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <h5>@ViewBag.Message</h5>
+                            <p>@ViewBag.Details</p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(ViewBag.Error))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <h5>@ViewBag.Error</h5>
+                        </div>
+                    }
+
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                        <div class="form-group mb-3">
+                            <label asp-for="File" class="form-label fw-bold text-success">Select a File</label>
+                            <input asp-for="File" type="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" />
+                            <span asp-validation-for="File" class="text-danger"></span>
+                            <div class="form-text">Accepted: JPG, PNG, PDF, DOC, DOCX (Max 10MB)</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Category" class="form-label fw-bold text-success">File Category</label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="">-- Select a category --</option>
+                                <option value="Mosque Photos">Mosque Photos</option>
+                                <option value="Documents">Documents</option>
+                                <option value="Certificates">Certificates</option>
+                                <option value="Reports">Reports</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="form-label fw-bold text-success">Description (optional)</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Optional description of the file..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="UploaderName" class="form-label fw-bold text-success">Uploader Name</label>
+                            <input asp-for="UploaderName" type="text" class="form-control" placeholder="Your name" />
+                            <span asp-validation-for="UploaderName" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Upload File</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <a asp-action="Index" class="btn btn-outline-primary">View Uploaded Files</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+   
+

@@ -1,0 +1,149 @@
+﻿@model MosqueWebApp.Models.TwoFactorSetupViewModel
+
+@{
+    ViewData["Title"] = "Enable Two-Factor Authentication";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (!string.IsNullOrEmpty(ViewBag.Error))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <h5>@ViewBag.Error</h5>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Step 1: Scan QR Code</h5>
+                            <p class="text-muted">Use your authenticator app to scan this QR code:</p>
+
+                            <!-- QR Code généré via une API en ligne -->
+                            <div class="text-center mb-3">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=@Uri.EscapeDataString(Model.QrCodeUrl)"
+                                     alt="QR Code for 2FA"
+                                     class="img-fluid border border-2 border-primary rounded"
+                                     style="max-width: 200px;" />
+                            </div>
+
+                            <div class="alert alert-info">
+                                <small>
+                                    <strong>Recommended apps:</strong>
+
+                                    • Google Authenticator
+
+                                    • Microsoft Authenticator
+
+                                    • Authy
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Step 2: Manual Entry (Alternative)</h5>
+                            <p class="text-muted">If you can't scan the QR code, enter this key manually:</p>
+
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6>Secret Key:</h6>
+                                    <code class="fs-6">@Model.ManualEntryKey</code>
+                                    <button type="button" class="btn btn-sm btn-outline-primary ms-2" onclick="copyToClipboard(\'@Model.SecretKey\')">
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-warning mt-3">
+                                <small>
+                                    <strong>Important:</strong> Keep this key secure and don't share it with anyone.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5>Step 3: Verify Setup</h5>
+                    <p class="text-muted">Enter the 6-digit code from your authenticator app to complete setup:</p>
+
+                    <form asp-action="EnableSuccess" method="post">
+                        <input type="hidden" name="secretKey" value="@Model.SecretKey" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="verificationCode" class="form-label fw-bold">Verification Code</label>
+                                    <input type="text"
+                                           id="verificationCode"
+                                           name="verificationCode"
+                                           class="form-control form-control-lg text-center"
+                                           placeholder="000000"
+                                           maxlength="6"
+                                           pattern="[0-9]{6}"
+                                           required />
+                                    <div class="form-text">Enter the 6-digit code from your app</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-group mb-3 w-100">
+                                    <button type="submit" class="btn btn-success btn-lg w-100">
+                                        <i class="fas fa-shield-alt"></i> Enable 2FA
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h6>How to use your authenticator app:</h6>
+                            <ol class="text-muted">
+                                <li>Open your authenticator app</li>
+                                <li>Tap Add account or +</li>
+                                <li>Choose Scan QR code or Manual entry</li>
+                                <li>Scan the QR code above or enter the secret key</li>
+                                <li>Enter the 6-digit code that appears in your app</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert(\'Secret key copied to clipboard!\');
+            }, function(err) {
+                console.error(\'Could not copy text: \', err);
+            });
+        }
+
+        // Auto-format verification code input
+        document.getElementById(\'verificationCode\').addEventListener(\'input\', function(e) {
+            let value = e.target.value.replace(/\\D/g, \'\'); // Remove non-digits
+            if (value.length > 6) value = value.slice(0, 6); // Limit to 6 digits
+            e.target.value = value;
+        });
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

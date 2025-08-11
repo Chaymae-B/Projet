@@ -1,0 +1,44 @@
+﻿@model MosqueWebApp.Models.DisableTwoFactorViewModel
+
+@{
+    ViewData["Title"] = "Disable Two-Factor Authentication";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h6>⚠️ Security Warning</h6>
+                        <p class="mb-0">Disabling two-factor authentication will make your account less secure. Are you sure you want to continue?</p>
+                    </div>
+
+                    <form asp-action="Disable" method="post">
+                        <div class="form-group mb-3">
+                            <label asp-for="CurrentPassword" class="form-label"></label>
+                            <input asp-for="CurrentPassword" type="password" class="form-control" placeholder="Enter your current password" />
+                            <span asp-validation-for="CurrentPassword" class="text-danger"></span>
+                            <div class="form-text">For demo: use "demo123"</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg">Disable 2FA</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

@@ -1,0 +1,102 @@
+﻿@model MosqueWebApp.Models.TwoFactorStatusViewModel
+
+@{
+    ViewData["Title"] = "Two-Factor Authentication";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (Model.IsEnabled)
+                    {
+                        <div class="alert alert-success">
+                            <h5><i class="fas fa-check-circle"></i> Two-Factor Authentication is Enabled</h5>
+                            <p>Your account is protected by an additional layer of security.</p>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <strong>Status:</strong>
+                                    <span class="badge bg-success">Active</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Security Level:</strong>
+                                    <span class="badge bg-primary">High</span>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-block">
+                                <a asp-action="Verify" class="btn btn-outline-primary">Test 2FA Code</a>
+                                <a asp-action="Disable" class="btn btn-outline-warning">Disable 2FA</a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <h5><i class="fas fa-exclamation-triangle"></i> Two-Factor Authentication is Disabled</h5>
+                            <p>We recommend enabling 2FA to protect your account.</p>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <strong>Status:</strong>
+                                    <span class="badge bg-danger">Inactive</span>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Security Level:</strong>
+                                    <span class="badge bg-warning text-dark">Basic</span>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <a asp-action="Enable" class="btn btn-success btn-lg">Enable Two-Factor Authentication</a>
+                            </div>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <div class="mt-3">
+                        <h5>What is Two-Factor Authentication?</h5>
+                        <p class="text-muted">
+                            Two-factor authentication (2FA) adds an extra layer of security to your account.
+                            In addition to your password, you'll need to enter a code from your mobile device
+                            to sign in.
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Benefits:</h6>
+                                <ul>
+                                    <li>Better protection against hacking</li>
+                                    <li>Prevents unauthorized access</li>
+                                    <li>Extra layer of security</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>How it works:</h6>
+                                <ol>
+                                    <li>Install an authenticator app</li>
+                                    <li>Scan a QR code</li>
+                                    <li>Enter the 6-digit code</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

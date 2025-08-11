@@ -1,0 +1,63 @@
+﻿@model MosqueWebApp.Models.VerifyTwoFactorViewModel
+
+@{
+    ViewData["Title"] = "Verify Two-Factor Authentication";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">@ViewData["Title"]</h3>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-success">
+                            <h5>@ViewBag.Message</h5>
+                            <p>@ViewBag.Details</p>
+                        </div>
+                    }
+
+                    <p>Enter the 6-digit code from your authenticator app:</p>
+
+                    <form asp-action="Verify" method="post">
+                        <div class="form-group mb-3">
+                            <label asp-for="Code" class="form-label"></label>
+                            <input asp-for="Code" type="text" class="form-control form-control-lg text-center" maxlength="6" placeholder="123456" style="font-size: 1.5rem; letter-spacing: 0.5rem;" />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="RememberDevice" class="form-check-input" type="checkbox" />
+                            <label asp-for="RememberDevice" class="form-check-label">
+                                Remember this device for 30 days
+                            </label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Verify Code</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Back to Settings</a>
+                        </div>
+                    </form>
+
+                    <hr>
+                    <div class="text-center">
+                        <small class="text-muted">
+                            Codes refresh every 30 seconds.
+
+                            If the code doesn't work, wait for the next one.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
